@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import { getStaffSession, requireRole } from "@/lib/auth";
-import { getAnthropicClient } from "@/lib/ai/client";
+import { getGeminiClient, isAiApiError, isAiRateLimitError } from "@/lib/ai/client";
 import {
   AI_LIMITS,
   aiErrorResponse,
@@ -44,8 +43,8 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   if (!isAiFeatureEnabled("owner_assistant")) {
     return aiErrorResponse("AI_DISABLED", "Ask AI is turned off.", 503);
   }
-  const client = getAnthropicClient();
-  if (!client) return aiErrorResponse("NO_API_KEY", "ANTHROPIC_API_KEY is not configured.", 503);
+  const client = getGeminiClient();
+  if (!client) return aiErrorResponse("NO_API_KEY", "GEMINI_API_KEY is not configured.", 503);
 
   const limited = await enforceAiRateLimits([
     { key: `owner-chat:s:${session.staffId}`, limit: 30, windowMs: 5 * 60_000 },
@@ -92,12 +91,12 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     };
     return NextResponse.json(body);
   } catch (err) {
-    if (err instanceof Anthropic.RateLimitError) {
-      console.error("[owner-chat] Anthropic rate limit:", err.message);
+    if (isAiRateLimitError(err)) {
+      console.error("[owner-chat] Gemini rate limit:", err instanceof Error ? err.message : err);
       return aiErrorResponse("AI_BUSY", "The assistant is busy. Try again in a moment.", 503);
     }
-    if (err instanceof Anthropic.APIError) {
-      console.error(`[owner-chat] Anthropic API error ${err.status}:`, err.message);
+    if (isAiApiError(err)) {
+      console.error("[owner-chat] Gemini API error:", err instanceof Error ? err.message : err);
     } else {
       console.error("[owner-chat] assistant failed:", err);
     }

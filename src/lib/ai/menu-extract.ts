@@ -5,12 +5,12 @@
  * (evals/menu-extract), so the eval measures exactly the prompt, schema and
  * parameters that production uses.
  *
- * Anthropic API errors (rate limits, 5xx, timeouts) are thrown for the caller
+ * Gemini API errors (rate limits, 5xx, timeouts) are thrown for the caller
  * to map; every model-level outcome is returned as a typed result.
  */
-import Anthropic from "@anthropic-ai/sdk";
-import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
-import { AI_MODELS, FALLBACK_PARAMS } from "@/lib/ai/client";
+import type { GoogleGenAI } from "@google/genai";
+import * as z from "zod/v4";
+import { AI_MODELS } from "@/lib/ai/client";
 import {
   EXTRACTION_SYSTEM_PROMPT,
   ExtractionSchema,
@@ -33,59 +33,60 @@ export type ExtractResult =
   | { ok: true; extraction: Extraction; usage: ExtractUsage; stopReason: string | null }
   | { ok: false; code: ExtractFailureCode; usage: ExtractUsage; stopReason: string | null; detail?: string };
 
+const extractionJsonSchema = (() => {
+  const s = z.toJSONSchema(ExtractionSchema) as Record<string, unknown>;
+  delete s.$schema;
+  return s;
+})();
+
 export async function extractMenu(
-  client: Anthropic,
+  client: GoogleGenAI,
   bytes: Uint8Array,
   mediaType: MenuMediaType
 ): Promise<ExtractResult> {
   const base64 = Buffer.from(bytes).toString("base64");
-  const contentBlock: Anthropic.Beta.BetaContentBlockParam =
-    mediaType === "application/pdf"
-      ? { type: "document", source: { type: "base64", media_type: mediaType, data: base64 } }
-      : { type: "image", source: { type: "base64", media_type: mediaType, data: base64 } };
 
-  // Streamed: a long menu can need a large output budget, and a
-  // non-streaming request that size risks an HTTP timeout.
-  const stream = client.beta.messages.stream(
-    {
-      model: AI_MODELS.menuOnboarding,
-      max_tokens: 64_000,
-      ...FALLBACK_PARAMS,
-      output_config: { effort: "medium", format: betaZodOutputFormat(ExtractionSchema) },
-      system: EXTRACTION_SYSTEM_PROMPT,
-      messages: [
-        {
-          role: "user",
-          content: [
-            contentBlock,
-            { type: "text", text: "Extract every dish from this <menu_document>." },
-          ],
-        },
-      ],
+  const response = await client.models.generateContent({
+    model: AI_MODELS.menuOnboarding,
+    contents: [
+      {
+        role: "user",
+        parts: [
+          { inlineData: { mimeType: mediaType, data: base64 } },
+          { text: "Extract every dish from this <menu_document>." },
+        ],
+      },
+    ],
+    config: {
+      systemInstruction: EXTRACTION_SYSTEM_PROMPT,
+      maxOutputTokens: 16_384,
+      responseMimeType: "application/json",
+      responseJsonSchema: extractionJsonSchema,
+      abortSignal: AbortSignal.timeout(110_000),
     },
-    { timeout: 110_000 }
-  );
-  const message = await stream.finalMessage();
+  });
 
   const usage: ExtractUsage = {
-    inputTokens: message.usage.input_tokens,
-    outputTokens: message.usage.output_tokens,
+    inputTokens: response.usageMetadata?.promptTokenCount ?? 0,
+    outputTokens: response.usageMetadata?.candidatesTokenCount ?? 0,
   };
-  const stopReason = message.stop_reason;
+  const finishReason = response.candidates?.[0]?.finishReason
+    ? String(response.candidates[0].finishReason)
+    : null;
 
-  if (stopReason === "refusal") return { ok: false, code: "AI_DECLINED", usage, stopReason };
-  if (stopReason === "max_tokens") return { ok: false, code: "MENU_TOO_LONG", usage, stopReason };
+  if (finishReason === "SAFETY" || finishReason === "RECITATION" || finishReason === "PROHIBITED_CONTENT") {
+    return { ok: false, code: "AI_DECLINED", usage, stopReason: finishReason };
+  }
+  if (finishReason === "MAX_TOKENS") {
+    return { ok: false, code: "MENU_TOO_LONG", usage, stopReason: finishReason };
+  }
 
-  const text = message.content
-    .filter((b): b is Anthropic.Beta.BetaTextBlock => b.type === "text")
-    .map((b) => b.text)
-    .join("");
-
+  const text = response.text ?? "";
   let raw: unknown;
   try {
     raw = JSON.parse(text);
   } catch {
-    return { ok: false, code: "PARSE_ERROR", usage, stopReason, detail: text.slice(0, 500) };
+    return { ok: false, code: "PARSE_ERROR", usage, stopReason: finishReason, detail: text.slice(0, 500) };
   }
 
   const parsed = ExtractionSchema.safeParse(raw);
@@ -94,12 +95,12 @@ export async function extractMenu(
       ok: false,
       code: "SCHEMA_ERROR",
       usage,
-      stopReason,
+      stopReason: finishReason,
       detail: JSON.stringify(parsed.error.issues.slice(0, 5)),
     };
   }
 
-  if (!parsed.data.isMenu) return { ok: false, code: "NOT_A_MENU", usage, stopReason };
+  if (!parsed.data.isMenu) return { ok: false, code: "NOT_A_MENU", usage, stopReason: finishReason };
 
-  return { ok: true, extraction: parsed.data, usage, stopReason };
+  return { ok: true, extraction: parsed.data, usage, stopReason: finishReason };
 }

@@ -11,11 +11,10 @@
  *
  * SERVER-ONLY.
  */
-import Anthropic from "@anthropic-ai/sdk";
-import { betaZodTool } from "@anthropic-ai/sdk/helpers/beta/zod";
+import type { Content, GoogleGenAI } from "@google/genai";
 import * as z from "zod/v4";
 import { computeUnitPrice } from "@/lib/pricing";
-import { AI_MODELS, FALLBACK_PARAMS } from "@/lib/ai/client";
+import { AI_MODELS, createGeminiTool, runGeminiToolLoop } from "@/lib/ai/client";
 import {
   AI_LIMITS,
   ALLERGY_NOTE,
@@ -84,7 +83,7 @@ function truncate(text: string | null, max: number): string | null {
 // ---------------------------------------------------------------- tools
 
 function buildTools(index: Map<string, IndexedItem>, suggestions: AssistantSuggestion[]) {
-  const searchMenu = betaZodTool({
+  const searchMenu = createGeminiTool({
     name: "search_menu",
     description:
       "Search the dishes that are available right now. All filters are optional and combine with AND. " +
@@ -137,7 +136,7 @@ function buildTools(index: Map<string, IndexedItem>, suggestions: AssistantSugge
     },
   });
 
-  const getItemDetails = betaZodTool({
+  const getItemDetails = createGeminiTool({
     name: "get_item_details",
     description: "Full details for one dish by id: description, sizes with their prices, add-on groups, prep time.",
     inputSchema: z.object({ itemId: z.string().max(64) }),
@@ -170,7 +169,7 @@ function buildTools(index: Map<string, IndexedItem>, suggestions: AssistantSugge
     },
   });
 
-  const suggestItems = betaZodTool({
+  const suggestItems = createGeminiTool({
     name: "suggest_items",
     description:
       "Show dishes to the diner as tappable cards. Use ids from search_menu. Call once per answer with all the dishes you recommend.",
@@ -231,7 +230,7 @@ const FALLBACK_REPLY = "Sorry, I couldn't help with that. Try asking about a dis
  * capped and sanitised it. Diner turns are fenced as data here.
  */
 export async function runMenuAssistant(
-  client: Anthropic,
+  client: GoogleGenAI,
   menu: PublicMenu,
   history: AssistantChatTurn[]
 ): Promise<AssistantReply & { stopReason: string | null; usage: { input: number; output: number } }> {
@@ -256,38 +255,26 @@ export async function runMenuAssistant(
     JSON.stringify({ restaurant: menu.restaurant.name, categories, dishCount: index.size })
   );
 
-  const messages: Anthropic.Beta.BetaMessageParam[] = history.map((turn) =>
-    turn.role === "user"
-      ? { role: "user", content: wrapUntrusted("diner_message", turn.content) }
-      : { role: "assistant", content: turn.content }
-  );
+  const contents: Content[] = history.map((turn) => ({
+    role: turn.role === "user" ? "user" : "model",
+    parts: [
+      {
+        text: turn.role === "user" ? wrapUntrusted("diner_message", turn.content) : turn.content,
+      },
+    ],
+  }));
 
-  const finalMessage = await client.beta.messages.toolRunner(
-    {
-      model: AI_MODELS.menuAssistant,
-      max_tokens: 4096,
-      max_iterations: AI_LIMITS.chatMaxIterations,
-      ...FALLBACK_PARAMS,
-      // Chat: low effort keeps answers quick and cheap; the tools do the heavy lifting.
-      output_config: { effort: "low" },
-      system: [
-        { type: "text", text: SYSTEM_PROMPT, cache_control: { type: "ephemeral" } },
-        { type: "text", text: `This restaurant:\n${restaurantContext}` },
-      ],
-      tools: buildTools(index, suggestions),
-      messages,
-    },
-    // One deadline for the whole loop (every model call and tool run), not per request.
-    { signal: AbortSignal.timeout(45_000) }
-  );
+  const { text, stopReason, usage } = await runGeminiToolLoop({
+    client,
+    model: AI_MODELS.menuAssistant,
+    systemInstruction: `${SYSTEM_PROMPT}\n\nThis restaurant:\n${restaurantContext}`,
+    tools: buildTools(index, suggestions),
+    contents,
+    maxIterations: AI_LIMITS.chatMaxIterations,
+    timeoutMs: 45_000,
+  });
 
-  const stopReason = finalMessage.stop_reason;
-  const usage = {
-    input: finalMessage.usage.input_tokens,
-    output: finalMessage.usage.output_tokens,
-  };
-
-  if (stopReason === "refusal") {
+  if (stopReason === "SAFETY" || stopReason === "RECITATION" || stopReason === "PROHIBITED_CONTENT") {
     return {
       reply: "Sorry, I can only help you choose from this menu.",
       suggestions: [],
@@ -295,12 +282,6 @@ export async function runMenuAssistant(
       usage,
     };
   }
-
-  const text = finalMessage.content
-    .filter((b): b is Anthropic.Beta.BetaTextBlock => b.type === "text")
-    .map((b) => b.text)
-    .join("\n")
-    .trim();
 
   // Ran out of iterations mid-search, or answered with cards only.
   const reply = text

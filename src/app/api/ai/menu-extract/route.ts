@@ -1,9 +1,8 @@
 import { randomUUID } from "crypto";
 import { NextRequest, NextResponse } from "next/server";
-import Anthropic from "@anthropic-ai/sdk";
 import { getStaffSession, requireRole } from "@/lib/auth";
 import { fetchMenuCatalog } from "@/lib/queries/menu";
-import { getAnthropicClient } from "@/lib/ai/client";
+import { getGeminiClient, isAiApiError, isAiRateLimitError } from "@/lib/ai/client";
 import {
   aiErrorResponse,
   clientIp,
@@ -57,9 +56,9 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     return aiErrorResponse("AI_DISABLED", "AI menu import is turned off.", 503);
   }
 
-  const client = getAnthropicClient();
+  const client = getGeminiClient();
   if (!client) {
-    return aiErrorResponse("NO_API_KEY", "ANTHROPIC_API_KEY is not configured.", 503);
+    return aiErrorResponse("NO_API_KEY", "GEMINI_API_KEY is not configured.", 503);
   }
 
   // One import = up to MAX_IMPORT_PAGES model calls; cap imports per restaurant and IP.
@@ -146,14 +145,14 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       if (result.detail) console.error(`[menu-extract] page ${pageNumber} ${result.code}:`, result.detail);
       return { page: pageNumber, ok: false, code: result.code };
     } catch (err) {
-      if (err instanceof Anthropic.RateLimitError) {
-        console.error(`[menu-extract] page ${pageNumber} Anthropic rate limit:`, err.message);
+      if (isAiRateLimitError(err)) {
+        console.error(`[menu-extract] page ${pageNumber} Gemini rate limit:`, err instanceof Error ? err.message : err);
         return { page: pageNumber, ok: false, code: "AI_BUSY" };
       }
-      if (err instanceof Anthropic.APIError) {
-        console.error(`[menu-extract] page ${pageNumber} Anthropic API error ${err.status}:`, err.message);
+      if (isAiApiError(err)) {
+        console.error(`[menu-extract] page ${pageNumber} Gemini API error:`, err instanceof Error ? err.message : err);
       } else {
-        console.error(`[menu-extract] page ${pageNumber} Anthropic call failed:`, err);
+        console.error(`[menu-extract] page ${pageNumber} Gemini call failed:`, err);
       }
       return { page: pageNumber, ok: false, code: "AI_ERROR" };
     }

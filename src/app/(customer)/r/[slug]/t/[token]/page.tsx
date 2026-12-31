@@ -35,7 +35,7 @@ export default async function MenuPage({ params }: Props) {
 
   // Decided on the server: the client never learns whether a key exists, only whether to show the button.
   const assistantEnabled =
-    isAiFeatureEnabled("menu_assistant") && Boolean(process.env.ANTHROPIC_API_KEY);
+    isAiFeatureEnabled("menu_assistant") && Boolean(process.env.GEMINI_API_KEY);
 
   return <MenuClientLayout menu={result.menu} token={token} assistantEnabled={assistantEnabled} />;
 }

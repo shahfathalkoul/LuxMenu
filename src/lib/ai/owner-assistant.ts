@@ -15,10 +15,9 @@
  * before the model sees them; tool results are fenced as data; no customer
  * names or phone numbers exist in any tool result; the loop is capped.
  */
-import Anthropic from "@anthropic-ai/sdk";
-import { betaZodTool } from "@anthropic-ai/sdk/helpers/beta/zod";
+import type { Content, GoogleGenAI } from "@google/genai";
 import * as z from "zod/v4";
-import { AI_MODELS, FALLBACK_PARAMS } from "@/lib/ai/client";
+import { AI_MODELS, createGeminiTool, runGeminiToolLoop } from "@/lib/ai/client";
 import { UNTRUSTED_CONTENT_RULE, wrapUntrusted } from "@/lib/ai/guardrails";
 import { buildGroundingSet, findUngroundedFigures, groundingFeedback } from "@/lib/ai/grounding";
 import {
@@ -65,7 +64,7 @@ export type OwnerToolCall = { name: string; args: Record<string, unknown>; value
 /** The shared owner tools as SDK tools, bound to one restaurant; every successful call is recorded. */
 export function buildOwnerAssistantTools(ctx: OwnerToolContext, calls: OwnerToolCall[]) {
   function asSdkTool(tool: OwnerTool<z.ZodRawShape>) {
-    return betaZodTool({
+    return createGeminiTool({
       name: tool.name,
       description: tool.description,
       inputSchema: z.object(tool.input),
@@ -138,47 +137,34 @@ type Attempt = {
   usage: { input: number; output: number };
 };
 
-/** One full tool loop. `feedback` (from a failed grounding check) is added as an extra system block. */
+/** One full tool loop. `feedback` (from a failed grounding check) is added to the system instruction. */
 async function runAttempt(
-  client: Anthropic,
+  client: GoogleGenAI,
   ctx: OwnerToolContext,
   history: AssistantChatTurn[],
   restaurantBlock: string,
   feedback: string | null
 ): Promise<Attempt> {
   const calls: OwnerToolCall[] = [];
-  const system: Anthropic.Beta.BetaTextBlockParam[] = [
-    { type: "text", text: OWNER_SYSTEM_PROMPT, cache_control: { type: "ephemeral" } },
-    { type: "text", text: restaurantBlock },
-  ];
-  if (feedback) system.push({ type: "text", text: `Correction: ${feedback}` });
+  const systemParts = [OWNER_SYSTEM_PROMPT, restaurantBlock];
+  if (feedback) systemParts.push(`Correction: ${feedback}`);
 
-  const final = await client.beta.messages.toolRunner(
-    {
-      model: AI_MODELS.ownerAssistant,
-      max_tokens: 4096,
-      max_iterations: OWNER_ASSISTANT_LIMITS.maxIterations,
-      ...FALLBACK_PARAMS,
-      // Short factual answers over tool data: low effort keeps it quick.
-      output_config: { effort: "low" },
-      system,
-      tools: buildOwnerAssistantTools(ctx, calls),
-      messages: history.map((t) => ({ role: t.role, content: t.content })),
-    },
-    { signal: AbortSignal.timeout(OWNER_ASSISTANT_LIMITS.timeoutMs) }
-  );
+  const contents: Content[] = history.map((t) => ({
+    role: t.role === "user" ? "user" : "model",
+    parts: [{ text: t.content }],
+  }));
 
-  const text = final.content
-    .filter((b): b is Anthropic.Beta.BetaTextBlock => b.type === "text")
-    .map((b) => b.text)
-    .join("\n")
-    .trim();
-  return {
-    text,
-    calls,
-    stopReason: final.stop_reason,
-    usage: { input: final.usage.input_tokens, output: final.usage.output_tokens },
-  };
+  const { text, stopReason, usage } = await runGeminiToolLoop({
+    client,
+    model: AI_MODELS.ownerAssistant,
+    systemInstruction: systemParts.join("\n\n"),
+    tools: buildOwnerAssistantTools(ctx, calls),
+    contents,
+    maxIterations: OWNER_ASSISTANT_LIMITS.maxIterations,
+    timeoutMs: OWNER_ASSISTANT_LIMITS.timeoutMs,
+  });
+
+  return { text, calls, stopReason, usage };
 }
 
 export type OwnerAssistantResult = OwnerChatReply & {
@@ -197,7 +183,7 @@ const REFUSAL_REPLY = "Sorry, I can only help with your restaurant's sales, orde
  * restaurant's data, and every figure is checked against what the tools return.
  */
 export async function runOwnerAssistant(
-  client: Anthropic,
+  client: GoogleGenAI,
   ctx: OwnerToolContext,
   history: AssistantChatTurn[]
 ): Promise<OwnerAssistantResult> {
@@ -218,7 +204,7 @@ export async function runOwnerAssistant(
     usage.output += last.usage.output;
     toolsUsed.push(...last.calls.map((c) => c.name));
 
-    if (last.stopReason === "refusal") {
+    if (last.stopReason === "SAFETY" || last.stopReason === "RECITATION" || last.stopReason === "PROHIBITED_CONTENT") {
       return { reply: REFUSAL_REPLY, sources: [], verified: true, unverifiedFigures: [], toolsUsed, attempts: attempt, stopReason: last.stopReason, usage };
     }
 

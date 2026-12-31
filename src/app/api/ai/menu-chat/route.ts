@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import { fetchPublicMenu } from "@/lib/queries/menu";
-import { getAnthropicClient } from "@/lib/ai/client";
+import { getGeminiClient, isAiApiError, isAiRateLimitError } from "@/lib/ai/client";
 import {
   AI_LIMITS,
   aiErrorResponse,
@@ -70,7 +69,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   ]);
   if (limited) return limited;
 
-  const client = getAnthropicClient();
+  const client = getGeminiClient();
   if (!client) {
     return aiErrorResponse("NO_API_KEY", "The menu assistant isn't set up yet.", 503);
   }
@@ -105,12 +104,12 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     const body: AssistantReply = { reply, suggestions };
     return NextResponse.json(body);
   } catch (err) {
-    if (err instanceof Anthropic.RateLimitError) {
-      console.error("[menu-chat] Anthropic rate limit:", err.message);
+    if (isAiRateLimitError(err)) {
+      console.error("[menu-chat] Gemini rate limit:", err instanceof Error ? err.message : err);
       return aiErrorResponse("AI_BUSY", "The assistant is busy. Try again in a moment.", 503);
     }
-    if (err instanceof Anthropic.APIError) {
-      console.error(`[menu-chat] Anthropic API error ${err.status}:`, err.message);
+    if (isAiApiError(err)) {
+      console.error("[menu-chat] Gemini API error:", err instanceof Error ? err.message : err);
     } else {
       console.error("[menu-chat] assistant failed:", err);
     }

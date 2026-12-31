@@ -13,7 +13,7 @@ export default async function AssistantPage() {
   if (session.role !== "owner" && session.role !== "manager") redirect("/dashboard");
 
   // Decided on the server: the client learns only whether to show the chat.
-  const enabled = isAiFeatureEnabled("owner_assistant") && Boolean(process.env.ANTHROPIC_API_KEY);
+  const enabled = isAiFeatureEnabled("owner_assistant") && Boolean(process.env.GEMINI_API_KEY);
 
   return (
     <div className="flex min-h-[calc(100svh-56px)] flex-col bg-surface md:min-h-screen">

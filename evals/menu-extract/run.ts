@@ -15,7 +15,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import * as z from "zod/v4";
-import { AI_MODELS, getAnthropicClient } from "@/lib/ai/client";
+import { AI_MODELS, getGeminiClient } from "@/lib/ai/client";
 import { extractMenu, type ExtractResult, type MenuMediaType } from "@/lib/ai/menu-extract";
 import {
   EXTRACTION_SYSTEM_PROMPT,
@@ -116,8 +116,8 @@ async function getRun(c: Case): Promise<CachedRun> {
     console.log(`  ${c.id}: prompt, schema, model or photo changed — re-extracting`);
   }
 
-  const client = getAnthropicClient();
-  if (!client) throw new Error("ANTHROPIC_API_KEY is not set (looked in .env.local and the shell).");
+  const client = getGeminiClient();
+  if (!client) throw new Error("GEMINI_API_KEY is not set (looked in .env.local and the shell).");
 
   console.log(`  ${c.id}: extracting…`);
   const started = Date.now();

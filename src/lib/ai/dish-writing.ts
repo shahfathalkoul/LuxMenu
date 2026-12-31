@@ -11,10 +11,9 @@
  * problem, the dish is written again with that problem as feedback. Code
  * decides what passes, not the model (ADR 0009).
  */
-import Anthropic from "@anthropic-ai/sdk";
-import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
+import type { GoogleGenAI } from "@google/genai";
 import * as z from "zod/v4";
-import { AI_MODELS, FALLBACK_PARAMS } from "@/lib/ai/client";
+import { AI_MODELS } from "@/lib/ai/client";
 import {
   containsHealthClaim,
   redactCurrencyAmounts,
@@ -67,12 +66,18 @@ export type WriteDishResult =
   | { ok: true; text: DishText; usage: { inputTokens: number; outputTokens: number } }
   | { ok: false; code: "AI_DECLINED" | "PARSE_ERROR" | "SCHEMA_ERROR" | "TOO_LONG" };
 
+const dishTextJsonSchema = (() => {
+  const s = z.toJSONSchema(DishTextSchema) as Record<string, unknown>;
+  delete s.$schema;
+  return s;
+})();
+
 /**
- * Anthropic API errors (rate limit, 5xx) are thrown for the workflow to turn
+ * Gemini API errors (rate limit, 5xx) are thrown for the workflow to turn
  * into a per-dish failure; model-level outcomes are returned as results.
  */
 export async function writeDishText(
-  client: Anthropic,
+  client: GoogleGenAI,
   dish: DishInput,
   feedback: string | null
 ): Promise<WriteDishResult> {
@@ -89,26 +94,27 @@ export async function writeDishText(
     ? `Your previous answer for this dish was rejected: ${feedback}\nWrite it again and fix that.`
     : "Write the text for this dish.";
 
-  const message = await client.beta.messages.create(
-    {
-      model: AI_MODELS.menuWriting,
-      max_tokens: 4096,
-      ...FALLBACK_PARAMS,
-      // Short, simple writing: low effort keeps it fast and cheap per dish.
-      output_config: { effort: "low", format: betaZodOutputFormat(DishTextSchema) },
-      system: [{ type: "text", text: DISH_WRITING_SYSTEM_PROMPT, cache_control: { type: "ephemeral" } }],
-      messages: [{ role: "user", content: `${dishData}\n\n${ask}` }],
+  const response = await client.models.generateContent({
+    model: AI_MODELS.menuWriting,
+    contents: `${dishData}\n\n${ask}`,
+    config: {
+      systemInstruction: DISH_WRITING_SYSTEM_PROMPT,
+      maxOutputTokens: 2048,
+      responseMimeType: "application/json",
+      responseJsonSchema: dishTextJsonSchema,
+      abortSignal: AbortSignal.timeout(60_000),
     },
-    { timeout: 60_000 }
-  );
+  });
 
-  if (message.stop_reason === "refusal") return { ok: false, code: "AI_DECLINED" };
-  if (message.stop_reason === "max_tokens") return { ok: false, code: "TOO_LONG" };
+  const finishReason = response.candidates?.[0]?.finishReason
+    ? String(response.candidates[0].finishReason)
+    : null;
+  if (finishReason === "SAFETY" || finishReason === "RECITATION" || finishReason === "PROHIBITED_CONTENT") {
+    return { ok: false, code: "AI_DECLINED" };
+  }
+  if (finishReason === "MAX_TOKENS") return { ok: false, code: "TOO_LONG" };
 
-  const raw = message.content
-    .filter((b): b is Anthropic.Beta.BetaTextBlock => b.type === "text")
-    .map((b) => b.text)
-    .join("");
+  const raw = response.text ?? "";
 
   let json: unknown;
   try {
@@ -122,7 +128,10 @@ export async function writeDishText(
   return {
     ok: true,
     text: parsed.data,
-    usage: { inputTokens: message.usage.input_tokens, outputTokens: message.usage.output_tokens },
+    usage: {
+      inputTokens: response.usageMetadata?.promptTokenCount ?? 0,
+      outputTokens: response.usageMetadata?.candidatesTokenCount ?? 0,
+    },
   };
 }
 

@@ -1,10 +1,9 @@
 import { randomUUID } from "crypto";
 import { NextRequest, NextResponse } from "next/server";
-import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import { getStaffSession, requireRole } from "@/lib/auth";
 import { createServerClient } from "@/lib/supabase/server";
-import { getAnthropicClient } from "@/lib/ai/client";
+import { getGeminiClient, isAiApiError, isAiRateLimitError } from "@/lib/ai/client";
 import {
   aiErrorResponse,
   clientIp,
@@ -48,8 +47,8 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   if (!isAiFeatureEnabled("menu_writing")) {
     return aiErrorResponse("AI_DISABLED", "AI dish writing is turned off.", 503);
   }
-  const client = getAnthropicClient();
-  if (!client) return aiErrorResponse("NO_API_KEY", "ANTHROPIC_API_KEY is not configured.", 503);
+  const client = getGeminiClient();
+  if (!client) return aiErrorResponse("NO_API_KEY", "GEMINI_API_KEY is not configured.", 503);
 
   const limited = await enforceAiRateLimits([
     { key: `ai-writing:r:${session.restaurantId}`, limit: 10, windowMs: 60 * 60_000 },
@@ -130,10 +129,10 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
           }
           return result;
         } catch (err) {
-          if (err instanceof Anthropic.RateLimitError) {
-            console.error("[menu-writing] Anthropic rate limit:", err.message);
-          } else if (err instanceof Anthropic.APIError) {
-            console.error(`[menu-writing] Anthropic API error ${err.status}:`, err.message);
+          if (isAiRateLimitError(err)) {
+            console.error("[menu-writing] Gemini rate limit:", err instanceof Error ? err.message : err);
+          } else if (isAiApiError(err)) {
+            console.error("[menu-writing] Gemini API error:", err instanceof Error ? err.message : err);
           }
           throw err; // the graph marks this dish ai_failed and carries on
         }
