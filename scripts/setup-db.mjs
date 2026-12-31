@@ -155,6 +155,13 @@ await runSQL(
    ON CONFLICT (slug) DO NOTHING;`
 );
 
+await runSQL(
+  `Ensure ${DEMO_SLUG} settings`,
+  `INSERT INTO restaurant_settings (restaurant_id)
+   SELECT id FROM restaurants WHERE slug = '${DEMO_SLUG}'
+   ON CONFLICT (restaurant_id) DO NOTHING;`
+);
+
 // 7. Owner auth user
 await createAuthUser(DEMO_EMAIL, DEMO_PASSWORD);
 
