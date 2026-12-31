@@ -4,7 +4,7 @@
 
 ## Context
 
-QBite serves many restaurants from one deployment. Each restaurant must see only its own menu, tables, staff and orders. A leak between tenants (one restaurant seeing another's orders or customer phone numbers) is the worst bug this system can have.
+LuxMenu serves many restaurants from one deployment. Each restaurant must see only its own menu, tables, staff and orders. A leak between tenants (one restaurant seeing another's orders or customer phone numbers) is the worst bug this system can have.
 
 The server talks to Supabase with the **service role key**, which bypasses Row-Level Security (RLS). The browser holds only the **anon key**, which is subject to RLS.
 

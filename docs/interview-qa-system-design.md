@@ -1,4 +1,4 @@
-# QBite — System Design Interview Q&A (HLD + LLD)
+# LuxMenu — System Design Interview Q&A (HLD + LLD)
 
 A drill pack. Each item is **they ask → you say → they push → you hold**. Say the
 answers out loud until they're yours. Keep the first answer short; let the pushback pull
@@ -12,7 +12,7 @@ is where you score. Don't dump everything at once.
 
 ## 0. The opener — "Walk me through the design"
 
-> "QBite is a QR-ordering platform. A diner scans the QR on their table, the menu opens in
+> "LuxMenu is a QR-ordering platform. A diner scans the QR on their table, the menu opens in
 > their phone browser — no app, no login — they order, and it shows on the kitchen screen in
 > a few seconds. One deployment serves many restaurants.
 >

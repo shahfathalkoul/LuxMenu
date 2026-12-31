@@ -38,7 +38,7 @@ export function InstallPrompt() {
     <div className="mx-4 mt-4 flex items-center gap-3 rounded-xl border border-outline-variant bg-surface-container px-4 py-3">
       <Download className="h-5 w-5 shrink-0 text-on-surface" />
       <div className="flex-1">
-        <p className="text-sm font-medium text-on-surface">Add QBite to your home screen</p>
+        <p className="text-sm font-medium text-on-surface">Add LuxMenu to your home screen</p>
         <p className="text-xs text-on-surface-variant">Order faster next time.</p>
       </div>
       <div className="flex gap-2">

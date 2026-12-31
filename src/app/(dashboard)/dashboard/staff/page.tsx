@@ -21,7 +21,7 @@ export default async function StaffPage() {
     <div className="flex flex-col gap-0">
       <PageHeader
         title="Staff"
-        description="Who can sign in to QBite, what they can open, and how they sign in."
+        description="Who can sign in to LuxMenu, what they can open, and how they sign in."
       />
       <StaffManager
         initialStaff={staff}

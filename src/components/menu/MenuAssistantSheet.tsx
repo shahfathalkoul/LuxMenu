@@ -49,7 +49,7 @@ export function MenuAssistantSheet({ open, onOpenChange, menu, token, onSelectIt
   // cart, checkout, order tracker) and coming back. sessionStorage, not
   // localStorage: it's scoped to this dining session and clears when the tab
   // closes. Keyed by slug + table so a different table never shows stale chat.
-  const storageKey = `qbite:menu-chat:${menu.restaurant.slug}:${token}`;
+  const storageKey = `luxmenu:menu-chat:${menu.restaurant.slug}:${token}`;
   const MAX_STORED = 50;
 
   // Suggestions arrive as ids; cards render from the menu the page already

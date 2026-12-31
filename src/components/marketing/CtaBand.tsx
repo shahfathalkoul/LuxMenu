@@ -25,7 +25,7 @@ export function CtaBand() {
               Live by tonight
             </span>
             <h2 className="font-display text-display text-on-surface">
-              Put your next service on QBite
+              Put your next service on LuxMenu
             </h2>
             <p className="measure text-body-lg text-on-surface-variant">
               Set up your tables, import your menu and print your codes today.

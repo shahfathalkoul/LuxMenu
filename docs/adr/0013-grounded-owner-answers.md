@@ -9,7 +9,7 @@ Ask AI (T36) answers owners' questions from four read-only tools. The data is ri
 2. **invent** a figure for something no tool covers ("your profit is about ₹4,800"),
 3. **mis-compute** a comparison ("up 40%" when it's 25%).
 
-The owner asked for RAG to fix this. **RAG was considered and rejected for this problem.** RAG retrieves *similar text*. These questions are about structured numbers, and the tools already retrieve them exactly: the assistant is already retrieval-augmented. Similarity search over sales data would make answers less exact, not more. RAG stays an option for text, such as QBite help docs ("how do I add sizes?") or customer feedback once it's collected.
+The owner asked for RAG to fix this. **RAG was considered and rejected for this problem.** RAG retrieves *similar text*. These questions are about structured numbers, and the tools already retrieve them exactly: the assistant is already retrieval-augmented. Similarity search over sales data would make answers less exact, not more. RAG stays an option for text, such as LuxMenu help docs ("how do I add sizes?") or customer feedback once it's collected.
 
 ## Decision: the model drafts, code checks (ADR 0009 applied to numbers)
 
@@ -24,7 +24,7 @@ The owner asked for RAG to fix this. **RAG was considered and rejected for this 
 
 Also:
 - **"Based on" sources are built in code** from the calls the answer used (for example "Today's sales · 4 orders" → Sales reports), never from the model's text.
-- **The "QBite doesn't track that yet" list is in the prompt:** profit, costs, stock, staff hours, customer details and reviews. The code backs it up: a reply with figures but no tool data fails the check.
+- **The "LuxMenu doesn't track that yet" list is in the prompt:** profit, costs, stock, staff hours, customer details and reviews. The code backs it up: a reply with figures but no tool data fails the check.
 
 ## Consequences
 

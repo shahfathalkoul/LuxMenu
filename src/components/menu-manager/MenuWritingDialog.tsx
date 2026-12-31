@@ -30,7 +30,7 @@ type ApiError = { error?: { message?: string; details?: string[] } };
 /** Same limit as the server (MAX_WRITING_DISHES); kept here so the client bundle has no LangGraph import. */
 const MAX_DISHES = 40;
 
-const PENDING_KEY = "qbite:menu-writing:thread";
+const PENDING_KEY = "luxmenu:menu-writing:thread";
 
 function readPending(): string | null {
   try {

@@ -28,7 +28,7 @@ export default async function AdminRestaurantsPage() {
               Q
             </div>
             <h1 className="font-display text-headline-md text-on-surface">
-              QBite Admin
+              LuxMenu Admin
             </h1>
           </div>
           <p className="font-body-sm text-on-surface-variant mt-xs">

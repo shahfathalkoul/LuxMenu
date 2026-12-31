@@ -8,7 +8,7 @@
  */
 
 import type { ComponentType } from "react";
-import { BuildingQbite } from "@/components/blog/articles/BuildingQbite";
+import { BuildingLuxMenu } from "@/components/blog/articles/BuildingLuxMenu";
 
 export type BlogPost = {
   slug: string;
@@ -32,19 +32,19 @@ export type BlogPost = {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
-    slug: "building-qbite",
-    title: "Building QBite: a multi-tenant QR ordering platform, end to end",
+    slug: "building-luxmenu",
+    title: "Building LuxMenu: a multi-tenant QR ordering platform, end to end",
     excerpt:
-      "A full technical write-up of QBite — the problem, the objectives, the stack, the architecture, and the engineering decisions behind server-authoritative pricing, idempotent orders, a real-time kitchen display, Redis-backed rate limiting, split-bill payments, and AI assistants treated as untrusted.",
+      "A full technical write-up of LuxMenu — the problem, the objectives, the stack, the architecture, and the engineering decisions behind server-authoritative pricing, idempotent orders, a real-time kitchen display, Redis-backed rate limiting, split-bill payments, and AI assistants treated as untrusted.",
     publishedAt: "2026-11-23",
     readingMinutes: 18,
     cover: "/blog/kitchen-display.png",
     tags: ["Next.js", "Supabase", "System design", "Full-stack", "AI", "Payments"],
     author: {
       name: "Bhavani Shanker",
-      role: "Author · QBite",
+      role: "Author · LuxMenu",
     },
-    Body: BuildingQbite,
+    Body: BuildingLuxMenu,
   },
 ];
 

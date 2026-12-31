@@ -48,7 +48,7 @@ export default function AdminLoginPage() {
               shield_person
             </span>
           </div>
-          <h1 className="font-display text-display-lg text-on-surface">QBite</h1>
+          <h1 className="font-display text-display-lg text-on-surface">LuxMenu</h1>
           <p className="mt-1 text-body-sm text-on-surface-variant">
             Platform administration
           </p>
@@ -62,7 +62,7 @@ export default function AdminLoginPage() {
           </div>
           <button
             type="button"
-            onClick={() => setSecret("qbite-dev-admin-secret-change-before-prod")}
+            onClick={() => setSecret("luxmenu-dev-admin-secret-change-before-prod")}
             className="flex items-center gap-xs px-sm py-xs rounded-lg bg-secondary-container text-on-secondary-container font-label-bold text-label-bold hover:bg-secondary-container/80 transition-colors whitespace-nowrap shrink-0"
             style={{ fontSize: 12 }}
           >

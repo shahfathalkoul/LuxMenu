@@ -23,7 +23,7 @@ type Holder = { saver: BaseCheckpointSaver; ready: Promise<void> };
 
 // On globalThis so Next's dev hot reload doesn't drop paused imports.
 const globalForCheckpointer = globalThis as typeof globalThis & {
-  __qbiteWorkflowCheckpointer?: Holder;
+  __luxmenuWorkflowCheckpointer?: Holder;
 };
 
 function create(): Holder {
@@ -42,16 +42,16 @@ function create(): Holder {
 }
 
 export async function getWorkflowCheckpointer(): Promise<BaseCheckpointSaver> {
-  let holder = globalForCheckpointer.__qbiteWorkflowCheckpointer;
+  let holder = globalForCheckpointer.__luxmenuWorkflowCheckpointer;
   if (!holder) {
     holder = create();
-    globalForCheckpointer.__qbiteWorkflowCheckpointer = holder;
+    globalForCheckpointer.__luxmenuWorkflowCheckpointer = holder;
   }
   try {
     await holder.ready;
   } catch (err) {
     // Don't cache a failed setup: the next request retries it.
-    globalForCheckpointer.__qbiteWorkflowCheckpointer = undefined;
+    globalForCheckpointer.__luxmenuWorkflowCheckpointer = undefined;
     throw err;
   }
   return holder.saver;

@@ -118,4 +118,4 @@ export const getDeadItems = defineTool({
 export const OWNER_TOOL_NAMES = [getTodaySales.name, listOrders.name, getTopItems.name, getDeadItems.name] as const;
 
 /** Shown when a tool's data can't be loaded. Internal error text never reaches a model or app. */
-export const OWNER_TOOL_ERROR = "QBite couldn't load that data just now. Try again in a moment.";
+export const OWNER_TOOL_ERROR = "LuxMenu couldn't load that data just now. Try again in a moment.";

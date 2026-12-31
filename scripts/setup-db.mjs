@@ -104,7 +104,7 @@ async function createAuthUser(email, password) {
 // ── main ─────────────────────────────────────────────────────────────────────
 
 const docs = join(__dirname, "../docs");
-console.log("\n🚀  QBite — database setup\n");
+console.log("\n🚀  LuxMenu — database setup\n");
 
 // 1. Schema — skip if restaurants table already exists
 const tableExists = await queryOne(
@@ -145,7 +145,7 @@ await runSQL(
 
 // 6. Demo restaurant — the slug the login screen and README advertise.
 const DEMO_SLUG = "test-kitchen";
-const DEMO_EMAIL = "testowner@qbite.dev";
+const DEMO_EMAIL = "testowner@luxmenu.dev";
 const DEMO_PASSWORD = "Test1234!";
 
 await runSQL(

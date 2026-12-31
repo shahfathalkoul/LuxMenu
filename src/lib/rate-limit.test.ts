@@ -54,7 +54,7 @@ describe("checkRateLimit — Redis", () => {
     expect(await checkRateLimit("orders:1.2.3.4", 2, 60_000)).toBe(true);
     expect(await checkRateLimit("orders:1.2.3.4", 2, 60_000)).toBe(true);
     expect(await checkRateLimit("orders:1.2.3.4", 2, 60_000)).toBe(false);
-    expect(redis.keys[0]).toBe("qbite:rl:orders:1.2.3.4");
+    expect(redis.keys[0]).toBe("luxmenu:rl:orders:1.2.3.4");
   });
 
   it("falls back to the in-memory limit when Redis errors, and logs it", async () => {

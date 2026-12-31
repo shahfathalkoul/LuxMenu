@@ -1,6 +1,6 @@
-# QBite Architecture
+# LuxMenu Architecture
 
-QBite is a multi-tenant QR ordering platform: diners scan a table QR, order from their phone without an app or login, and the order appears on the kitchen display. One deployment serves many restaurants.
+LuxMenu is a multi-tenant QR ordering platform: diners scan a table QR, order from their phone without an app or login, and the order appears on the kitchen display. One deployment serves many restaurants.
 
 This document shows how the pieces fit together. The *why* behind each design choice is in the [Architecture Decision Records](adr/README.md); links to them are inline.
 

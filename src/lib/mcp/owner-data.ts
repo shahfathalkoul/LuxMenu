@@ -10,7 +10,7 @@
  * order_items snapshots (item_name, line_total), never menu_items prices.
  *
  * Privacy: customer names and phone numbers are never selected, because tool
- * results leave QBite and go to a third-party AI app.
+ * results leave LuxMenu and go to a third-party AI app.
  */
 import { createServerClient } from "@/lib/supabase/server";
 import { getRestaurantTimezone } from "@/lib/queries/restaurant-timezone";

@@ -9,9 +9,9 @@ import { Reveal } from "@/components/motion/Reveal";
 import { getAllPosts, formatPostDate } from "@/lib/blog/posts";
 
 export const metadata: Metadata = {
-  title: "Blog — engineering notes from building QBite",
+  title: "Blog — engineering notes from building LuxMenu",
   description:
-    "Technical write-ups on how QBite is built: multi-tenancy, server-authoritative pricing, idempotent orders, a real-time kitchen display and the system design behind them.",
+    "Technical write-ups on how LuxMenu is built: multi-tenancy, server-authoritative pricing, idempotent orders, a real-time kitchen display and the system design behind them.",
 };
 
 export default function BlogIndexPage() {
@@ -36,13 +36,13 @@ export default function BlogIndexPage() {
           <Reveal className="flex flex-col items-start gap-4">
             <span className="inline-flex items-center gap-2 rounded-full border border-outline-variant bg-surface-container-low px-3 py-1 font-label-bold text-label-bold uppercase text-on-surface-variant">
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-brand" />
-              The QBite blog
+              The LuxMenu blog
             </span>
             <h1 className="font-display text-display-lg text-on-surface">
               Engineering notes
             </h1>
             <p className="measure text-body-lg text-on-surface-variant">
-              How QBite is built, written up in full — the problems, the trade-offs, and the
+              How LuxMenu is built, written up in full — the problems, the trade-offs, and the
               system design behind a multi-tenant ordering platform.
             </p>
           </Reveal>

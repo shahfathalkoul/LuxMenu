@@ -155,7 +155,7 @@ export const useCartStore = create<CartStore>()(
       },
     }),
     {
-      name: "qbite-cart",
+      name: "luxmenu-cart",
       storage: createJSONStorage(() =>
         typeof window !== "undefined" ? localStorage : ({} as Storage)
       ),

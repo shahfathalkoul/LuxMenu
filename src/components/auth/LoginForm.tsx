@@ -32,7 +32,7 @@ const TABS: { value: Tab; label: string; hint: string; icon: string }[] = [
   { value: "pin", label: "Kitchen / Waiter", hint: "PIN", icon: "dialpad" },
 ];
 
-const NETWORK_ERROR = "Couldn't reach QBite. Check your connection and try again.";
+const NETWORK_ERROR = "Couldn't reach LuxMenu. Check your connection and try again.";
 
 // ---------------------------------------------------------------- sub-components
 
@@ -220,7 +220,7 @@ export function LoginForm({ defaultSlug, nextPath = "/dashboard" }: { defaultSlu
           </span>
         </div>
         <div className="min-w-0">
-          <h1 className="font-display text-headline-md text-on-surface">Sign in to QBite</h1>
+          <h1 className="font-display text-headline-md text-on-surface">Sign in to LuxMenu</h1>
           <p className="text-body-sm text-on-surface-variant">Your restaurant workspace</p>
         </div>
       </div>
@@ -278,14 +278,14 @@ export function LoginForm({ defaultSlug, nextPath = "/dashboard" }: { defaultSlu
           <div className="min-w-0">
             <p className="text-[13px] font-semibold text-on-surface">Demo restaurant</p>
             <p className="truncate font-mono text-[11px] text-on-surface-variant">
-              testowner@qbite.dev · Test1234!
+              testowner@luxmenu.dev · Test1234!
             </p>
           </div>
           <button
             type="button"
             onClick={() => {
               setApiError(null);
-              setEmailVal("email", "testowner@qbite.dev", { shouldValidate: true });
+              setEmailVal("email", "testowner@luxmenu.dev", { shouldValidate: true });
               setEmailVal("password", "Test1234!", { shouldValidate: true });
             }}
             className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-lg border border-outline-variant bg-surface-container-lowest px-3 text-[13px] font-semibold text-on-surface transition-colors hover:border-outline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"

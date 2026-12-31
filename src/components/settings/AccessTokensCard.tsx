@@ -162,17 +162,17 @@ export function AccessTokensCard() {
             <CopyBlock label="Access token" text={created.token} />
             <CopyBlock
               label="Claude Code: run in a terminal"
-              text={`claude mcp add --transport http qbite ${mcpUrl} --header "Authorization: Bearer ${created.token}"`}
+              text={`claude mcp add --transport http luxmenu ${mcpUrl} --header "Authorization: Bearer ${created.token}"`}
             />
             <CopyBlock
               label="Claude Desktop: add to claude_desktop_config.json"
               text={JSON.stringify(
                 {
                   mcpServers: {
-                    qbite: {
+                    luxmenu: {
                       command: "npx",
-                      args: ["-y", "mcp-remote", mcpUrl, "--header", "Authorization:${QBITE_AUTH}"],
-                      env: { QBITE_AUTH: `Bearer ${created.token}` },
+                      args: ["-y", "mcp-remote", mcpUrl, "--header", "Authorization:${LUXMENU_AUTH}"],
+                      env: { LUXMENU_AUTH: `Bearer ${created.token}` },
                     },
                   },
                 },

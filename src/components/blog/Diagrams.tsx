@@ -28,7 +28,7 @@ function ArrowDefs() {
 
 export function ArchitectureDiagram() {
   return (
-    <svg viewBox="0 0 820 470" className="h-auto w-full" role="img" aria-label="QBite system architecture: guests and staff talk to the Next.js App Router, which talks to Supabase and third-party services.">
+    <svg viewBox="0 0 820 470" className="h-auto w-full" role="img" aria-label="LuxMenu system architecture: guests and staff talk to the Next.js App Router, which talks to Supabase and third-party services.">
       <ArrowDefs />
 
       {/* Clients */}

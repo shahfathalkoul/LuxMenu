@@ -31,13 +31,13 @@ const jetBrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "QBite — Restaurant Ordering",
-    template: "%s · QBite",
+    default: "LuxMenu — Restaurant Ordering",
+    template: "%s · LuxMenu",
   },
   description:
     "QR ordering, a live kitchen display and real-time analytics in one system. Guests scan, order and pay from the table.",
   manifest: "/manifest.json",
-  appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "QBite" },
+  appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "LuxMenu" },
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },

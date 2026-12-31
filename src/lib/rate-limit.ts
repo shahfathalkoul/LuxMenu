@@ -20,7 +20,7 @@
  */
 import { Redis } from "@upstash/redis";
 
-const KEY_PREFIX = "qbite:rl:";
+const KEY_PREFIX = "luxmenu:rl:";
 
 /** A rate check must never hold a customer's order hostage to a slow Redis. */
 const REDIS_TIMEOUT_MS = 1_000;

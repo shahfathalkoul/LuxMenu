@@ -11,7 +11,7 @@ import { CtaBand } from "@/components/marketing/CtaBand";
 import { SiteFooter } from "@/components/marketing/SiteFooter";
 
 export const metadata: Metadata = {
-  title: "QBite — QR ordering and kitchen display for restaurants",
+  title: "LuxMenu — QR ordering and kitchen display for restaurants",
   description:
     "Guests scan the QR on their table, order and pay without waiting. Your kitchen sees every ticket instantly, and you see what actually sold.",
 };

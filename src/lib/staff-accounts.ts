@@ -41,7 +41,7 @@ function mapAuthError(error: { code?: string; message: string }): AccountResult<
     case "email_exists":
     case "user_already_exists":
     case "conflict":
-      return fail("EMAIL_TAKEN", "That email already has a QBite login. Use a different one.", 409);
+      return fail("EMAIL_TAKEN", "That email already has a LuxMenu login. Use a different one.", 409);
     case "weak_password":
       return fail("WEAK_PASSWORD", error.message || "Choose a stronger password.", 400);
     case "email_address_invalid":

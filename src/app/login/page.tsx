@@ -36,7 +36,7 @@ function ReassurancePanel() {
         <span className="material-symbols-outlined" style={{ fontSize: 16 }} aria-hidden="true">
           restaurant_menu
         </span>
-        QBite for staff
+        LuxMenu for staff
       </span>
       <h2 className="mt-5 font-display text-display text-on-surface">
         Run the whole service from one place.

@@ -16,7 +16,7 @@ export function Wordmark({ className }: { className?: string }) {
         <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-brand ring-2 ring-background" />
       </span>
       <span className="font-display text-[1.0625rem] font-bold tracking-[-0.03em] text-on-surface">
-        QBite
+        LuxMenu
       </span>
     </span>
   );

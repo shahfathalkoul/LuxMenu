@@ -1,4 +1,4 @@
-# QBite UML Diagrams
+# LuxMenu UML Diagrams
 
 Every UML view of the system in one place, drawn in Mermaid so it renders on GitHub and stays next to the code. The diagrams follow the usual UML order: **requirements** (what the system does for whom), **structure** (what it is made of) and **behaviour** (what happens over time). For the narrative, scaling limits and failure modes, see [architecture.md](architecture.md).
 
@@ -43,7 +43,7 @@ flowchart LR
   razorpay["⚙️ Razorpay"]
   claude["⚙️ Claude API"]
 
-  subgraph QBite["QBite system"]
+  subgraph LuxMenu["LuxMenu system"]
     direction TB
     uc1([Scan table QR & browse menu])
     uc2([Ask the menu assistant])
@@ -750,12 +750,12 @@ sequenceDiagram
       L-->>O: 403 NOT_STAFF
     else found
       Note over L: sign {staffId, restaurantId, role, exp: 8h}<br/>with HMAC-SHA256
-      L-->>O: 200 + Set-Cookie qbite-staff (HttpOnly, SameSite=Lax)
+      L-->>O: 200 + Set-Cookie luxmenu-staff (HttpOnly, SameSite=Lax)
     end
   end
 
   O->>MW: GET /dashboard/menu
-  alt no qbite-staff cookie
+  alt no luxmenu-staff cookie
     MW-->>O: redirect /login?next=/dashboard/menu
   else cookie present
     MW->>D: continue

@@ -134,7 +134,7 @@ export default function BlogPostPage({ params }: { params: Params }) {
 
           {/* CTA */}
           <div className="mt-16 overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low p-8 text-center">
-            <h2 className="font-display text-headline-md text-on-surface">See QBite in action</h2>
+            <h2 className="font-display text-headline-md text-on-surface">See LuxMenu in action</h2>
             <p className="mx-auto mt-2 measure-sm text-body-md text-on-surface-variant">
               The platform behind this write-up — QR ordering, a live kitchen display and honest
               numbers for restaurants.

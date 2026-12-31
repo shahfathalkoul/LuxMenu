@@ -43,7 +43,7 @@ type ApiError = { error?: { code?: string; message?: string; details?: string[] 
  * the server (LangGraph checkpoint), and a missing or stale id just means
  * "upload again".
  */
-const PENDING_THREAD_KEY = "qbite:menu-import:thread";
+const PENDING_THREAD_KEY = "luxmenu:menu-import:thread";
 
 function readPendingThread(): string | null {
   try {

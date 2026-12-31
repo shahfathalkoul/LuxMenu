@@ -1,6 +1,6 @@
 {
-  "name": "QBite",
-  "short_name": "QBite",
+  "name": "LuxMenu",
+  "short_name": "LuxMenu",
   "description": "Scan, order, enjoy.",
   "start_url": "/",
   "display": "standalone",

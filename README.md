@@ -1,4 +1,4 @@
-# QBite — QR Restaurant Ordering Platform
+# LuxMenu — QR Restaurant Ordering Platform
 
 A multi-tenant web app where customers scan a QR code at their table, browse the menu, and place orders — no app install, no login. Orders reach the kitchen display within seconds. One deployment, many restaurants.
 
@@ -99,7 +99,7 @@ All UML diagrams, including the kitchen and restaurant-owner flows, are in [uml.
 
 ```bash
 git clone <repo-url>
-cd restroMenu
+cd LuxMenu
 npm install
 ```
 
@@ -150,7 +150,7 @@ Open [http://localhost:3000](http://localhost:3000)
 | Owner / Manager | `http://localhost:3000/login` → click **Use Demo** |
 | Super admin | `http://localhost:3000/admin/login` → click **Use Demo** |
 
-Demo restaurant login: `testowner@qbite.dev` / `Test1234!`
+Demo restaurant login: `testowner@luxmenu.dev` / `Test1234!`
 
 ---
 
@@ -378,7 +378,7 @@ If the restaurant has added Hindi, a **हिं** button appears at the top of 
 Ask about your restaurant in plain words, on any phone: "How were sales today?", "Compare today with yesterday", "Top 5 dishes this week", "Which dishes haven't sold in 2 weeks?", "Show active orders".
 - Under each answer, **Based on** shows the data it used, linking to the page where you can check it.
 - **✓ Figures checked against your data** means every number matched. If a number couldn't be checked, the answer says so and points you to Sales reports.
-- It's read-only: it can't change your menu, prices or orders. For things QBite doesn't record (profit, stock, staff hours) it tells you so instead of guessing.
+- It's read-only: it can't change your menu, prices or orders. For things LuxMenu doesn't record (profit, stock, staff hours) it tells you so instead of guessing.
 
 #### Ask Claude from your own AI app (MCP, optional)
 For owners who use Claude Desktop or Claude Code: **Settings → AI access (MCP) → Create token**, then copy the setup command or config shown (it's shown once). Revoke a token any time; it stops working on the next request. Claude on the web and ChatGPT need an OAuth sign-in, which isn't supported yet, so use **Ask AI** in the dashboard instead.

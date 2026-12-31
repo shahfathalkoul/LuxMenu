@@ -3,7 +3,7 @@
 // evicts stale assets from clients that already have the old worker installed
 // — without it, returning users can be pinned to pre-release chunks.
 // v2: full visual redesign (design tokens, fonts, dark default).
-const CACHE = "qbite-shell-v2";
+const CACHE = "luxmenu-shell-v2";
 
 // Cache-first on /_next/static/ below is only safe because production build
 // output is content-hashed. This worker must never run against `next dev`,

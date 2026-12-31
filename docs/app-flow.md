@@ -1,8 +1,8 @@
-# QBite — Complete Application Flow
+# LuxMenu — Complete Application Flow
 
 ## 1. Super Admin — Create a Restaurant
 
-**Who:** The person who runs the QBite platform
+**Who:** The person who runs the LuxMenu platform
 
 ```
 1. Go to /admin/login
@@ -207,7 +207,7 @@ Status updates in real-time via Supabase Realtime
 (polling fallback every 15s if Realtime drops)
 
 "Add to home screen" banner appears (Android Chrome)
-→ Customer can install QBite as a PWA
+→ Customer can install LuxMenu as a PWA
 ```
 
 ---

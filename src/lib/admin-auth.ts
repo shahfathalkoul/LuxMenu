@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 
-const COOKIE_NAME = "qbite-admin";
+const COOKIE_NAME = "luxmenu-admin";
 const SESSION_TTL_SECONDS = 8 * 60 * 60; // 8 hours
 
 const encoder = new TextEncoder();

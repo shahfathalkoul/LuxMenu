@@ -21,7 +21,7 @@ Both need a session that identifies the person, their restaurant and their role.
 
 Option 4.
 
-- After login (password or PIN), the server issues an **HTTP-only signed cookie** (`qbite-staff`, 8-hour lifetime) containing the staff ID and restaurant ID.
+- After login (password or PIN), the server issues an **HTTP-only signed cookie** (`luxmenu-staff`, 8-hour lifetime) containing the staff ID and restaurant ID.
 - On each request, `getStaffSession()` verifies the signature **and** loads the staff row (`is_active = true`, same restaurant). The **role comes from the database, not the cookie.**
 - The lookup **fails closed**: if the database errors, the request is treated as signed out.
 - React's `cache()` dedupes the lookup within one server render, so a page with a layout and nested components does one query, not five.

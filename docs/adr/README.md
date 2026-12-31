@@ -1,6 +1,6 @@
 # Architecture Decision Records
 
-Each record explains one design decision in QBite: the problem, the options considered, what was chosen, and what it costs. They describe the code as it is, including known limitations.
+Each record explains one design decision in LuxMenu: the problem, the options considered, what was chosen, and what it costs. They describe the code as it is, including known limitations.
 
 | # | Decision | One-line summary |
 |---|---|---|

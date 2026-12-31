@@ -206,12 +206,12 @@ function NavContent({ role, restaurantName, staffName, onNavigate }: Props & { o
       <Link
         href="/"
         onClick={onNavigate}
-        aria-label={`QBite home page (${restaurantName})`}
+        aria-label={`LuxMenu home page (${restaurantName})`}
         className="flex items-center gap-3 border-b border-outline-variant px-5 py-4 transition-colors duration-fast hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand"
       >
         <BrandMark />
         <div className="min-w-0 flex-1">
-          <p className="font-display text-[0.9375rem] font-bold tracking-[-0.02em] text-on-surface">QBite</p>
+          <p className="font-display text-[0.9375rem] font-bold tracking-[-0.02em] text-on-surface">LuxMenu</p>
           <p className="truncate text-body-sm text-on-surface-variant">{restaurantName}</p>
         </div>
       </Link>
@@ -299,12 +299,12 @@ export function DashboardNav(props: Props) {
         </button>
         <Link
           href="/"
-          aria-label="QBite home page"
+          aria-label="LuxMenu home page"
           className="flex min-h-11 min-w-0 flex-1 items-center gap-2 rounded-lg px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
         >
           <BrandMark size="sm" />
           <span className="truncate font-display text-[0.9375rem] font-bold tracking-[-0.02em] text-on-surface">
-            QBite
+            LuxMenu
           </span>
         </Link>
         <span className="rounded-full border border-outline-variant bg-surface-container px-2.5 py-0.5 font-label-bold text-label-bold uppercase text-on-surface-variant">

@@ -21,7 +21,7 @@ type RoleMeta = {
   label: string;
   plural: string;
   icon: string;
-  /** What the role can open in QBite. */
+  /** What the role can open in LuxMenu. */
   access: string;
   /** How the role signs in. */
   signIn: string;
@@ -393,7 +393,7 @@ export function StaffManager({ initialStaff, canManage, currentStaffId }: Props)
       if (!res.ok) {
         const body = (await res.json().catch(() => ({}))) as ApiError;
         // Shown in the sheet, next to the fields it is about (e.g. "That
-        // email already has a QBite login"), rather than in a passing toast.
+        // email already has a LuxMenu login"), rather than in a passing toast.
         setFormError(body.error?.message ?? (isEdit ? "Failed to save changes." : "Failed to create staff member."));
         return;
       }

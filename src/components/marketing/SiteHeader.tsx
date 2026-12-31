@@ -52,7 +52,7 @@ export function SiteHeader() {
           <Link
             href="/"
             className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            aria-label="QBite home"
+            aria-label="LuxMenu home"
           >
             <Wordmark />
           </Link>

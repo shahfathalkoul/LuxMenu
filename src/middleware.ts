@@ -5,7 +5,7 @@ export function middleware(req: NextRequest): NextResponse {
 
   // Admin routes — fast cookie-presence check; signature verified server-side.
   if (pathname.startsWith("/admin") && pathname !== "/admin/login") {
-    const cookie = req.cookies.get("qbite-admin");
+    const cookie = req.cookies.get("luxmenu-admin");
     if (!cookie?.value) {
       const loginUrl = new URL("/admin/login", req.url);
       return NextResponse.redirect(loginUrl);
@@ -15,7 +15,7 @@ export function middleware(req: NextRequest): NextResponse {
 
   // Dashboard routes — fast cookie-presence check; signature verified server-side.
   if (pathname.startsWith("/dashboard")) {
-    const cookie = req.cookies.get("qbite-staff");
+    const cookie = req.cookies.get("luxmenu-staff");
     if (!cookie?.value) {
       const loginUrl = new URL("/login", req.url);
       loginUrl.searchParams.set("next", pathname);

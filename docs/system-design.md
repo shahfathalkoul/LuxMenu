@@ -1,6 +1,6 @@
-# QBite — System Design (HLD + LLD)
+# LuxMenu — System Design (HLD + LLD)
 
-This document reads QBite through a **system-design interview lens**. It names the
+This document reads LuxMenu through a **system-design interview lens**. It names the
 classic concepts (HLD and LLD) and points at where each one actually lives in this
 codebase — and then, separately, how each would change if the system grew ~100×.
 
@@ -15,7 +15,7 @@ vocabulary an interviewer uses.
   limiting, capacity, failure).
 - **Part B — LLD**: class/module design, design patterns, SOLID, concurrency control.
 - Every section is split into two clearly-labelled halves:
-  - 🟢 **As built** — what QBite is today. True statements about the real code.
+  - 🟢 **As built** — what LuxMenu is today. True statements about the real code.
   - 🔵 **At 100×** — what you'd change to serve ~100,000 restaurants. Hypothetical, and
     labelled as such, so the two are never confused.
 
@@ -30,7 +30,7 @@ vocabulary an interviewer uses.
 
 ## A1. Concept map (the one-screen answer)
 
-| System-design concept | 🟢 As built in QBite | Where |
+| System-design concept | 🟢 As built in LuxMenu | Where |
 |---|---|---|
 | Multi-tenancy / data partitioning | Shared DB, `restaurant_id` on every tenant row, server-derived | [ADR 0001](adr/0001-shared-database-multi-tenancy.md) |
 | Horizontal scaling | Stateless serverless functions on Vercel | §A3 |

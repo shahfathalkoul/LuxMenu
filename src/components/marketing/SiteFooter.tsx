@@ -25,7 +25,7 @@ const COLUMNS = [
     links: [
       { label: "Terms of service", href: "/legal/terms" },
       { label: "Privacy policy", href: "/legal/privacy" },
-      { label: "Contact support", href: "mailto:support@qbite.dev" },
+      { label: "Contact support", href: "mailto:support@luxmenu.dev" },
     ],
   },
 ];
@@ -66,7 +66,7 @@ export function SiteFooter() {
 
         <div className="mt-xl flex flex-col items-center justify-between gap-3 border-t border-outline-variant pt-6 sm:flex-row">
           <p className="text-body-sm text-on-surface-variant">
-            © {new Date().getFullYear()} QBite. All rights reserved.
+            © {new Date().getFullYear()} LuxMenu. All rights reserved.
           </p>
           <p className="flex items-center gap-2 text-body-sm text-on-surface-variant">
             <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />

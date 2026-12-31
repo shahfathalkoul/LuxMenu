@@ -61,8 +61,8 @@ describe("findUngroundedFigures", () => {
     expect(check("Your profit today is about ₹4,800.", [])).toEqual(["4,800"]);
   });
 
-  it("passes a reply with no figures, like 'QBite doesn't track that yet'", () => {
-    expect(check("QBite doesn't track profit yet, because dish costs aren't recorded.", [])).toEqual([]);
+  it("passes a reply with no figures, like 'LuxMenu doesn't track that yet'", () => {
+    expect(check("LuxMenu doesn't track profit yet, because dish costs aren't recorded.", [])).toEqual([]);
   });
 
   it("accepts order numbers and table names that appear in tool strings", () => {

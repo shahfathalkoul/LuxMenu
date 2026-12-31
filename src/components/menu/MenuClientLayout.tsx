@@ -27,7 +27,7 @@ type ActiveTab = "menu" | "cart" | "requests";
 type Locale = "en" | MenuLocale;
 
 // Per-device preference only; the menu renders in English without it.
-const LOCALE_KEY = "qbite:menu-locale";
+const LOCALE_KEY = "luxmenu:menu-locale";
 
 /** Shows a dish in the chosen language; anything without a translation stays English. */
 function localize(item: MenuItem, locale: Locale): MenuItem {

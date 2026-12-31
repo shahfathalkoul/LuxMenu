@@ -24,14 +24,14 @@ function error(code: string, message: string, status: number, headers?: Record<s
 }
 
 const UNAUTHORIZED = () =>
-  error("UNAUTHORIZED", "A valid QBite access token is required.", 401, {
+  error("UNAUTHORIZED", "A valid LuxMenu access token is required.", 401, {
     // Tells MCP clients this is a bearer-token resource.
-    "WWW-Authenticate": 'Bearer realm="qbite", error="invalid_token"',
+    "WWW-Authenticate": 'Bearer realm="luxmenu", error="invalid_token"',
   });
 
 async function handle(req: NextRequest): Promise<Response> {
   if (!isAiFeatureEnabled("owner_mcp")) {
-    return error("AI_DISABLED", "The QBite MCP server is turned off.", 503);
+    return error("AI_DISABLED", "The LuxMenu MCP server is turned off.", 503);
   }
 
   const token = bearerToken(req.headers.get("authorization"));

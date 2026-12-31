@@ -5,7 +5,7 @@
  *   RESEND_API_KEY   — required to actually send. Absent → sendBillEmail is a
  *                      no-op that returns { sent: false, reason: 'not_configured' }
  *                      and logs once, so a dev/preview without a key never errors.
- *   RESEND_FROM      — the verified "from" address, e.g. "QBite <bills@your.app>".
+ *   RESEND_FROM      — the verified "from" address, e.g. "LuxMenu <bills@your.app>".
  *                      Falls back to onboarding@resend.dev (Resend's sandbox).
  *
  * The bill is rendered as a self-contained HTML string with inline styles
@@ -21,7 +21,7 @@ import type { Order, OrderItem } from "@/types";
 
 guardServerOnly();
 
-const FROM = process.env.RESEND_FROM || "QBite <onboarding@resend.dev>";
+const FROM = process.env.RESEND_FROM || "LuxMenu <onboarding@resend.dev>";
 
 export type SendResult =
   | { sent: true }
@@ -179,7 +179,7 @@ export function renderBillHtml(data: BillEmailData): string {
         ${restaurant.phone ? `<br/>Questions? Call ${esc(restaurant.phone)}.` : ""}
       </div>
     </div>
-    <div style="text-align:center;font-size:11px;color:#bbb;margin-top:12px;">Powered by QBite</div>
+    <div style="text-align:center;font-size:11px;color:#bbb;margin-top:12px;">Powered by LuxMenu</div>
   </div>
 </body>
 </html>`;

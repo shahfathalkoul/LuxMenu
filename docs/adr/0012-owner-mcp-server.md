@@ -4,7 +4,7 @@
 
 ## Context
 
-Owners aren't at the dashboard all day, but many have an AI assistant open. "How were sales today?", "Which dishes didn't sell this month?" and "What's waiting in the kitchen?" are questions the dashboard already answers, but only on its own screens. MCP (Model Context Protocol) is a standard way for AI apps such as Claude Desktop and Claude Code to call a server's tools. So one MCP server makes QBite's data available in any compatible AI app, without building a chat screen for each one.
+Owners aren't at the dashboard all day, but many have an AI assistant open. "How were sales today?", "Which dishes didn't sell this month?" and "What's waiting in the kitchen?" are questions the dashboard already answers, but only on its own screens. MCP (Model Context Protocol) is a standard way for AI apps such as Claude Desktop and Claude Code to call a server's tools. So one MCP server makes LuxMenu's data available in any compatible AI app, without building a chat screen for each one.
 
 ## Decisions
 
@@ -27,7 +27,7 @@ Options were full OAuth 2.1 (the MCP-spec login flow: an authorization server, P
 
 ### Privacy
 
-Tool results leave QBite and go to a third-party AI app, so **customer names and phone numbers are never selected**. Logs record the tool name, success and duration, never the data. A failed query returns a generic tool error; internal error text never reaches the AI app.
+Tool results leave LuxMenu and go to a third-party AI app, so **customer names and phone numbers are never selected**. Logs record the tool name, success and duration, never the data. A failed query returns a generic tool error; internal error text never reaches the AI app.
 
 ### Transport: stateless Streamable HTTP
 
@@ -54,7 +54,7 @@ The SDK's web-standard transport (`Request` in, `Response` out) in stateless JSO
 
 **Context.** After T35 shipped, the owner pointed out that restaurant owners mostly use the Claude or ChatGPT websites, or their phone. Claude on the web and ChatGPT connect to MCP servers through OAuth sign-in and can't reach a token-protected server. Installing Claude Desktop and editing a config file is too much to ask of most owners.
 
-**Decision.** The owner Q&A also lives **inside the QBite dashboard** ("Ask AI", `/dashboard/assistant`). MCP stays for technical users.
+**Decision.** The owner Q&A also lives **inside the LuxMenu dashboard** ("Ask AI", `/dashboard/assistant`). MCP stays for technical users.
 
 - **One definition, two ways in.** The four tools are defined once in `src/lib/mcp/owner-tools.ts`. The MCP server exposes them over MCP. The dashboard assistant (`src/lib/ai/owner-assistant.ts`) gives them to Claude through the Anthropic SDK's tool runner, like the diner menu assistant. A test checks both expose the same names and descriptions.
 - **Scope comes from the staff session.** There are no tokens: the owner is already signed in, and `supabaseOwnerData(session.restaurantId)` binds the data before the model sees any tool.

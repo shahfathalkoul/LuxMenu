@@ -387,7 +387,7 @@ console.log(`
 ✅  Done.
 
 Owner / Manager    ${APP_URL}/login
-  testowner@qbite.dev / Test1234!
+  testowner@luxmenu.dev / Test1234!
 
 Kitchen & waiter   ${APP_URL}/login  → PIN tab → code "${SLUG}"
   Ravi Kumar     kitchen   1111

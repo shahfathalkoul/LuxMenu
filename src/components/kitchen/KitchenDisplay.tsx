@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 
 // ---------------------------------------------------------------- localStorage queue
 
-const QUEUE_KEY = "qbite-kitchen-queue";
+const QUEUE_KEY = "luxmenu-kitchen-queue";
 
 function loadQueue(): PendingChange[] {
   if (typeof window === "undefined") return [];

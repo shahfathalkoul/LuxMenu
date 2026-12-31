@@ -34,12 +34,12 @@ export function buildOwnerMcpServer(
   now: () => Date = () => new Date()
 ): McpServer {
   const server = new McpServer(
-    { name: "qbite-owner", version: "1.0.0" },
+    { name: "luxmenu-owner", version: "1.0.0" },
     {
       instructions:
-        "Read-only data for one QBite restaurant: sales, orders, best sellers and dishes that don't sell. " +
+        "Read-only data for one LuxMenu restaurant: sales, orders, best sellers and dishes that don't sell. " +
         "Money is in the restaurant's currency and includes tax. Days follow the restaurant's own timezone. " +
-        "These tools cannot change anything; to change the menu or orders, use the QBite dashboard.",
+        "These tools cannot change anything; to change the menu or orders, use the LuxMenu dashboard.",
     }
   );
   const ctx: OwnerToolContext = { data, now };

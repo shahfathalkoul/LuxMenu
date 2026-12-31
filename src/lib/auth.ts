@@ -6,7 +6,7 @@ import type { StaffRole, StaffSession } from "@/types";
 
 // ---------------------------------------------------------------- constants
 
-const COOKIE_NAME = "qbite-staff";
+const COOKIE_NAME = "luxmenu-staff";
 const SESSION_TTL_SECONDS = 8 * 60 * 60; // 8 hours
 
 type SessionPayload = {

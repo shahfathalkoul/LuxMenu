@@ -352,7 +352,7 @@ revocable, scoped to one restaurant and role). Tools are read-only:
 ### - [ ] T36 · Owner AI assistant in the dashboard
 Owner's decision (2026-11-15) after T35: restaurant owners mostly use the
 Claude/ChatGPT websites or their phone, not desktop apps with config files, so
-the same owner Q&A goes inside the QBite dashboard. MCP (T35) stays for
+the same owner Q&A goes inside the LuxMenu dashboard. MCP (T35) stays for
 technical users. One set of read-only tool definitions serves both.
 
 **Done when:**
@@ -388,7 +388,7 @@ the model mis-stating, inventing or mis-computing numbers, so code checks them.
 - Each reply lists what it was based on (e.g. "Today's sales · 4 orders"), linked
   to the dashboard page where the owner can check it, with a "checked against
   your data" mark when every figure verified.
-- The assistant says "QBite doesn't track that yet" for things with no data
+- The assistant says "LuxMenu doesn't track that yet" for things with no data
   (profit, costs, stock, staff hours, customer details, reviews) instead of
   guessing; a reply with figures but no tool data fails the check.
 - Unit tests cover number extraction, date/time skipping, derived figures,

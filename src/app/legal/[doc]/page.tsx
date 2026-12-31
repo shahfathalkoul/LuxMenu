@@ -19,7 +19,7 @@ const DOCS = {
   terms: {
     title: "Terms of Service",
     summary:
-      "The agreement between QBite and the restaurants using it — covering accounts, payments, acceptable use and liability.",
+      "The agreement between LuxMenu and the restaurants using it — covering accounts, payments, acceptable use and liability.",
   },
   privacy: {
     title: "Privacy Policy",
@@ -62,13 +62,13 @@ export default function LegalPage({ params }: { params: { doc: string } }) {
           <p className="mt-2 measure text-body-sm text-on-warning-container">
             This document has not been finalised. Nothing on this page is in
             force, and it should not be relied on as the agreement between you
-            and QBite. Ask us for the current terms before signing up.
+            and LuxMenu. Ask us for the current terms before signing up.
           </p>
         </div>
 
         <div className="mt-lg flex flex-wrap gap-3">
           <Button asChild variant="brand">
-            <a href="mailto:support@qbite.dev">Request the current document</a>
+            <a href="mailto:support@luxmenu.dev">Request the current document</a>
           </Button>
           <Button asChild variant="outline">
             <Link href="/">Back to home</Link>

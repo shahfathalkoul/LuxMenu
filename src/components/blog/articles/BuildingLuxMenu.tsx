@@ -19,11 +19,11 @@ import Image from "next/image";
  * Markdown so every code sample, diagram and mockup is a first-class, theme-aware
  * part of the design system.
  */
-export function BuildingQbite() {
+export function BuildingLuxMenu() {
   return (
     <div className="space-y-16">
       {/* ── The problem ───────────────────────────────────────────────────── */}
-      <ArticleSection id="problem" eyebrow="Problem statement" title="Why QBite exists">
+      <ArticleSection id="problem" eyebrow="Problem statement" title="Why LuxMenu exists">
         <Prose>
           <p>
             Sit down at most Indian restaurants and the same friction repeats: you wave for a
@@ -33,7 +33,7 @@ export function BuildingQbite() {
             actually sold.
           </p>
           <p>
-            <strong>QBite</strong> removes the waving. A guest scans the QR sticker on their
+            <strong>LuxMenu</strong> removes the waving. A guest scans the QR sticker on their
             table, lands on a live menu with no app install and no login, orders and pays from
             their phone, and watches the status move from <em>placed</em> to <em>served</em>.
             The kitchen sees every ticket the instant it is placed, and the owner gets honest
@@ -120,7 +120,7 @@ export function BuildingQbite() {
           </p>
         </Prose>
 
-        <Figure caption="QBite architecture — guests and staff never touch Supabase directly; every write passes through a validated route handler.">
+        <Figure caption="LuxMenu architecture — guests and staff never touch Supabase directly; every write passes through a validated route handler.">
           <ArchitectureDiagram />
         </Figure>
 
@@ -293,7 +293,7 @@ export function canTransition(from: OrderStatus, to: OrderStatus): boolean {
           <div className="mx-auto w-full max-w-[320px]">
             <Image
               src="/blog/customer-menu.png"
-              alt="QBite customer menu on a phone, showing Starters with Paneer Tikka, Chicken Tikka and Veg Spring Roll, each with a veg/non-veg marker, price and photo."
+              alt="LuxMenu customer menu on a phone, showing Starters with Paneer Tikka, Chicken Tikka and Veg Spring Roll, each with a veg/non-veg marker, price and photo."
               width={780}
               height={1688}
               sizes="(max-width: 640px) 90vw, 320px"
@@ -324,7 +324,7 @@ export function canTransition(from: OrderStatus, to: OrderStatus): boolean {
         <Figure caption="The live kitchen display — four status columns, a per-ticket elapsed timer, amber 'Slow' and red 'Late' overdue flags, highlighted item notes, and one primary action per card.">
           <Image
             src="/blog/kitchen-display.png"
-            alt="QBite kitchen display on a tablet: New, Preparing, Ready and Served columns. A ticket is flagged red 'Late · 26m' and another amber 'Slow · 17m', with Accept, Mark Ready and Mark Served buttons."
+            alt="LuxMenu kitchen display on a tablet: New, Preparing, Ready and Served columns. A ticket is flagged red 'Late · 26m' and another amber 'Slow · 17m', with Accept, Mark Ready and Mark Served buttons."
             width={2560}
             height={1600}
             sizes="(max-width: 1024px) 100vw, 760px"
@@ -385,7 +385,7 @@ export function containsHealthClaim(text: string): boolean {
           <p>
             The owner assistant answers from four read-only tools — today&rsquo;s sales, recent
             orders, best sellers, unsold dishes — and never sees a customer name or phone number,
-            because its results can leave QBite. Its headline rule is <strong>grounding</strong>:
+            because its results can leave LuxMenu. Its headline rule is <strong>grounding</strong>:
             the model drafts, code checks. Every figure in the reply is compared against what the
             tools actually returned; a number that isn&rsquo;t in the data fails the check, the
             answer is regenerated once with the bad figures as feedback, and if it still

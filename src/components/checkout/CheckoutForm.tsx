@@ -505,7 +505,7 @@ export function CheckoutForm({ slug, token, tableLabel, orderType, settings }: P
           {paymentMethod === "razorpay" && (
             <p className="mt-2 flex items-center gap-1.5 text-body-xs text-on-surface-variant">
               <span className="material-symbols-outlined text-success" style={{ fontSize: 16 }} aria-hidden="true">lock</span>
-              Encrypted payment. QBite never sees your card details.
+              Encrypted payment. LuxMenu never sees your card details.
             </p>
           )}
         </FormSection>

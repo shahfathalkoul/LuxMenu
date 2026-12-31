@@ -99,7 +99,7 @@ async function wikiImages(titles) {
       `&titles=${batch.join("|")}`;
 
     const res = await fetch(url, {
-      headers: { "User-Agent": "qbite-demo-seed/1.0 (https://github.com/qbite)" },
+      headers: { "User-Agent": "luxmenu-demo-seed/1.0 (https://github.com/luxmenu)" },
     }).catch(() => null);
     if (!res?.ok) continue;
 
@@ -189,7 +189,7 @@ for (const item of items) {
   }
 
   const imgRes = await fetch(src, {
-    headers: { "User-Agent": "qbite-demo-seed/1.0 (https://github.com/qbite)" },
+    headers: { "User-Agent": "luxmenu-demo-seed/1.0 (https://github.com/luxmenu)" },
   }).catch(() => null);
   if (!imgRes?.ok) {
     failed.push(`${item.name} (download failed)`);

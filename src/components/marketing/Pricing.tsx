@@ -100,7 +100,7 @@ const PLANS: Plan[] = [
     blurb: "Several outlets, one set of numbers.",
     price: "custom",
     cta: "Talk to us",
-    href: "mailto:sales@qbite.dev",
+    href: "mailto:sales@luxmenu.dev",
     featuresLabel: "Everything in Growth, plus",
     features: [
       "Multiple outlets on one dashboard",
@@ -354,7 +354,7 @@ export function Pricing() {
             </div>
           ))}
           <Link
-            href="mailto:sales@qbite.dev"
+            href="mailto:sales@luxmenu.dev"
             className="group flex min-h-[44px] items-center justify-between gap-3 bg-brand-subtle p-5 transition-colors duration-base hover:bg-brand/15"
           >
             <span>
